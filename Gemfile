@@ -36,7 +36,9 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
+gem "ruby-vips", require: false
+gem "mini_magick"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -123,7 +125,8 @@ gem "activeinsights"
 gem "chartkick"
 
 # Database-level advisory locks for preventing race conditions across processes
-gem "with_advisory_lock"
+# 8.x requires Ruby 4
+gem "with_advisory_lock", "~> 7.6"
 
 gem "rack-attack"
 gem "query_count"
@@ -134,7 +137,7 @@ gem "disco"
 # Rack Mini Profiler gem for performance monitoring
 gem "rack-mini-profiler"
 
-gem "redis", "~> 5.4"
+gem "redis", "~> 6.1"
 
 gem "ahoy_matey"
 

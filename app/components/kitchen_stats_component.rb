@@ -37,7 +37,7 @@ class KitchenStatsComponent < ApplicationComponent
         end
       end
       div(class: "state-card__cta") do
-        a(href: helpers.my_achievements_path, class: "btn btn--borderless btn--bg_yellow") do
+        a(href: my_achievements_path, class: "btn btn--borderless btn--bg_yellow") do
           span { "View Achievements" }
         end
       end
@@ -67,7 +67,7 @@ class KitchenStatsComponent < ApplicationComponent
         end
       end
       div(class: "state-card__cta") do
-        a(href: helpers.leaderboard_path, class: "btn btn--borderless btn--bg_yellow") do
+        a(href: leaderboard_path, class: "btn btn--borderless btn--bg_yellow") do
           span { "View Leaderboard" }
         end
       end
