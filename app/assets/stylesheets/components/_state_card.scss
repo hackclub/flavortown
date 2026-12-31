@@ -139,9 +139,7 @@
   }
 
   &--danger {
-    --state-card-accent: var(
-      --color-red-450
-    ); // should be darker than border, badge and icon circle.
+    --state-card-accent: var(--color-red-450); // should be darker than border, badge and icon circle.
     background: var(--color-red-400);
     border-color: var(--color-red-300);
     .state-card__badge {

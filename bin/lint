@@ -6,8 +6,8 @@ bundle exec rubocop -A
 echo "linting views"
 bundle exec erb_lint app/ -a
 
-echo "prettier check (javascript/typescript)"
-yarn -s prettier --write "app/javascript/**/*.{js,jsx,ts,tsx}"
+echo "oxfmt (javascript/typescript)"
+bun x oxfmt --write "app/javascript/**/*.{js,jsx,ts,tsx}"
 
-echo "prettier check (scss/css)"
-yarn -s prettier --write "app/assets/stylesheets/**/*.{scss,css}"
+echo "oxfmt (scss/css)"
+bun x oxfmt --write "app/assets/stylesheets/**/*.{scss,css}"

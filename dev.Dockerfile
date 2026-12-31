@@ -50,10 +50,7 @@ RUN ldconfig
 
 ENV LD_LIBRARY_PATH="/usr/local/lib"
 
-# Install Node.js and Yarn
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
-    apt-get install -y nodejs && \
-    npm install --global yarn
+COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
 
 # Set working directory
 WORKDIR /app

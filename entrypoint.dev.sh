@@ -6,7 +6,7 @@ bundle check || bundle install
 
 if [ -f "package.json" ]; then
   echo "Checking/Installing JavaScript dependencies..."
-  yarn install
+  bun install
 fi
 
 # Remove a potentially pre-existing server.pid for Rails.

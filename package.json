@@ -1,9 +1,7 @@
 {
   "name": "app",
   "private": true,
-  "engines": {
-    "node": ">=18 <=25"
-  },
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets"
   },
@@ -12,7 +10,7 @@
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
     "@rails/activestorage": "^8.1.401",
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.4",
     "chartjs-plugin-datalabels": "^2.2.0",
     "chartkick": "^5.0.1",
     "d3": "^7.9.2",
@@ -21,6 +19,6 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "prettier": "3.9.10"
+    "oxfmt": "^0.85.0"
   }
 }

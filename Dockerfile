@@ -72,11 +72,7 @@ RUN apt-get update -qq && \
     cd / && rm -rf /tmp/libheif* && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-# Install Node.js, npm, and Yarn for jsbundling (esbuild)
-RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y nodejs npm && \
-    npm install -g yarn && \
-    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./
@@ -85,8 +81,8 @@ RUN bundle install && \
     bundle exec bootsnap precompile --gemfile
 
 # Install JavaScript dependencies for jsbundling-rails
-COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile && yarn cache clean
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 # Copy application code
 COPY . .

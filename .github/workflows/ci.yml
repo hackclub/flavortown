@@ -16,18 +16,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version-file: package.json
-          cache: yarn
+          bun-version-file: package.json
 
-      - run: yarn install --frozen-lockfile
+      - run: bun install --frozen-lockfile
 
-      - name: Prettier
-        run: yarn -s prettier --check "app/javascript/**/*.{js,jsx,ts,tsx}" "app/assets/stylesheets/**/*.{scss,css}"
+      - name: Oxfmt
+        run: bun x oxfmt --check "app/javascript/**/*.{js,jsx,ts,tsx}" "app/assets/stylesheets/**/*.{scss,css}"
 
       - name: Check Stimulus Manifest
-        run: node bin/lint-stimulus-manifest
+        run: bun bin/lint-stimulus-manifest
 
   checks:
     runs-on: ubuntu-latest
@@ -41,12 +40,12 @@ jobs:
 
           - name: RuboCop
             system_packages: "libblas-dev liblapack-dev"
-            needs_node: true
+            needs_bun: true
             command: bin/rubocop -f github
 
           - name: ERB Lint
             system_packages: "libblas-dev liblapack-dev"
-            needs_node: true
+            needs_bun: true
             command: bundle exec erb_lint --lint-all
 
           - name: Zeitwerk
@@ -66,14 +65,13 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
-      - uses: actions/setup-node@v7
-        if: matrix.needs_node
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.needs_bun
         with:
-          node-version-file: package.json
-          cache: yarn
+          bun-version-file: package.json
 
-      - run: yarn install --frozen-lockfile
-        if: matrix.needs_node
+      - run: bun install --frozen-lockfile
+        if: matrix.needs_bun
 
       - name: Run check
         env:
